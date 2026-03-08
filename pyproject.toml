@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "acoustosolver"
+version = "1.0.0"
+description = "Real-time acoustic metamaterial simulator with physics-informed neural networks"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Samarjith Biswas", email = "samarjith.biswas@arizona.edu"},
+]
+keywords = [
+    "acoustic metamaterials",
+    "phononic crystals",
+    "band structure",
+    "physics-informed neural networks",
+    "topological acoustics",
+    "wave propagation",
+    "FDTD",
+    "SSH model",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.optional-dependencies]
+ml = [
+    "torch>=2.0",
+]
+viz = [
+    "matplotlib>=3.7",
+    "plotly>=5.14",
+]
+app = [
+    "streamlit>=1.28",
+    "plotly>=5.14",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.1",
+    "mypy>=1.0",
+]
+all = [
+    "acoustosolver[ml,viz,app,dev]",
+]
+
+[project.urls]
+Homepage = "https://github.com/Samarjithbiswas/AcoustoSolver"
+Documentation = "https://github.com/Samarjithbiswas/AcoustoSolver#readme"
+Repository = "https://github.com/Samarjithbiswas/AcoustoSolver"
+Issues = "https://github.com/Samarjithbiswas/AcoustoSolver/issues"
+
+[tool.setuptools.packages.find]
+include = ["acoustosolver*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 88
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP"]
+
+[tool.mypy]
+python_version = "3.9"
+warn_return_any = true
+warn_unused_configs = true

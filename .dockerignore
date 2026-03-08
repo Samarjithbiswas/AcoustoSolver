@@ -1,0 +1,32 @@
+# Ignore python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ignore testing files
+.pytest_cache/
+tests/
+
+# Virtual environments
+venv/
+env/
+.env
+
+# Build outputs
+build/
+dist/
+*.egg-info/
+acoustosolver.egg-info/
+
+# Ignore IDE files
+.vscode/
+.idea/
+
+# Ignore git folder
+.git/
+.gitignore
+
+# Output files
+*.mp4
+*.gif
+*.log
